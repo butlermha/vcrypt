@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+_BASE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+_KEY        = 'eDVFnLy1Tw8ArcUGtHMbuyi45uzfNR6G0fKqCRxjegznjxVcRIQ4ahg9BOU55i2R'
+
+# read entire file contents
+filepath = 'NanovorPrefs.xml'
+file = open(filepath, 'r')
+fstr = file.read(-1)
+
+def to_base_chars_chunk(code):
+	i = 0
+	ret = ""
+	while i < 4:
+		if code < len(_BASE_CHARS):
+			ret = ret + _BASE_CHARS[code]
+			code = code - code
+		else:
+			ret = ret + _BASE_CHARS[len(_BASE_CHARS)-1]
+			code = code - (len(_BASE_CHARS)-1)
+		i = i + 1
+	return ret
+
+KEY = _KEY
+while len(KEY) < len(fstr):
+	KEY = KEY + _KEY
+
+i = 0
+buffer = ""
+while i < len(fstr):
+	buffer = buffer + to_base_chars_chunk(ord(fstr[i]) ^ ord(KEY[i]))
+	i = i + 1
+
+# write content to file
+file = open(filepath[:-4], 'w')
+file.write(buffer)
+file.close()

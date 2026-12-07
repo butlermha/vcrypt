@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+from base64 import b64decode
+
+f = open('virmon-master.xml', 'rb')
+d = b64decode(f.read()).decode('ascii')
+k = "fVBHOulunx9B4kimjhRQ9UEfooDINTyzpn3SJ7FSzmwCodeTWI1"
+c = 0
+o = ""
+
+while c < len(d):
+    if c > (len(k) - 1):
+        k += k
+    o += chr(ord(d[c]) ^ ord(k[c]))
+    c += 1
+
+f = open('virmon-master.decrypted.xml', 'w')
+f.write(o)
+f.close()
